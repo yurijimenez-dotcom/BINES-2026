@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMF Código Bancario — LK_INPUT_CODIGO_BANCARIO</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent-light: #60a5fa;
+      --warning: #f59e0b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .card {
+      background: var(--card);
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--warning);
+      padding: 1.5rem 1.75rem;
+    }
+    .card h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card h2 i { color: var(--warning); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.03); }
+    .codigo { font-weight: 600; color: var(--accent-light); font-variant-numeric: tabular-nums; }
+    .badge { display: inline-flex; align-items: center; gap: 0.35rem; background: rgba(245, 158, 11, 0.2); color: var(--warning); padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 500; }
+    .card p code { background: rgba(0,0,0,0.3); padding: 0.2em 0.5em; border-radius: 4px; font-size: 0.85em; }
+    .section-by-codigo { margin-bottom: 2.5rem; }
+    .section-by-codigo .card { border-left-color: var(--accent-light); }
+    .section-by-codigo h2 i { color: var(--accent-light); }
+    .codigo-block {
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    .codigo-block-header {
+      padding: 0.65rem 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .codigo-block-header i { opacity: 0.9; }
+    .codigo-block-body { padding: 0.75rem 1rem 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .bank-desc-tag {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .codigo-1  { border-left: 4px solid #3b82f6; }  .codigo-1  .codigo-block-header { background: rgba(59,130,246,0.15); }
+    .codigo-9  { border-left: 4px solid #22c55e; }  .codigo-9  .codigo-block-header { background: rgba(34,197,94,0.15); }
+    .codigo-12 { border-left: 4px solid #eab308; }  .codigo-12 .codigo-block-header { background: rgba(234,179,8,0.15); }
+    .codigo-14 { border-left: 4px solid #ef4444; }  .codigo-14 .codigo-block-header { background: rgba(239,68,68,0.15); }
+    .codigo-16 { border-left: 4px solid #a855f7; }  .codigo-16 .codigo-block-header { background: rgba(168,85,247,0.15); }
+    .codigo-28 { border-left: 4px solid #ec4899; }  .codigo-28 .codigo-block-header { background: rgba(236,72,153,0.15); }
+    .codigo-31 { border-left: 4px solid #06b6d4; }  .codigo-31 .codigo-block-header { background: rgba(6,182,212,0.15); }
+    .codigo-37 { border-left: 4px solid #f97316; }  .codigo-37 .codigo-block-header { background: rgba(249,115,22,0.15); }
+    .codigo-39 { border-left: 4px solid #84cc16; }  .codigo-39 .codigo-block-header { background: rgba(132,204,22,0.15); }
+    .codigo-49 { border-left: 4px solid #6366f1; }  .codigo-49 .codigo-block-header { background: rgba(99,102,241,0.15); }
+    .codigo-51 { border-left: 4px solid #14b8a6; }  .codigo-51 .codigo-block-header { background: rgba(20,184,166,0.15); }
+    .codigo-53 { border-left: 4px solid #f43f5e; }  .codigo-53 .codigo-block-header { background: rgba(244,63,94,0.15); }
+    .codigo-55 { border-left: 4px solid #0ea5e9; }  .codigo-55 .codigo-block-header { background: rgba(14,165,233,0.15); }
+    .codigo-59 { border-left: 4px solid #8b5cf6; }  .codigo-59 .codigo-block-header { background: rgba(139,92,246,0.15); }
+    .codigo-288 { border-left: 4px solid #10b981; } .codigo-288 .codigo-block-header { background: rgba(16,185,129,0.15); }
+    .codigo-294 { border-left: 4px solid #f59e0b; } .codigo-294 .codigo-block-header { background: rgba(245,158,11,0.15); }
+    .codigo-295 { border-left: 4px solid #d946ef; } .codigo-295 .codigo-block-header { background: rgba(217,70,239,0.15); }
+    .codigo-504 { border-left: 4px solid #22d3ee; } .codigo-504 .codigo-block-header { background: rgba(34,211,238,0.15); }
+    .codigo-671 { border-left: 4px solid #4ade80; } .codigo-671 .codigo-block-header { background: rgba(74,222,128,0.15); }
+    .codigo-672 { border-left: 4px solid #fb923c; } .codigo-672 .codigo-block-header { background: rgba(251,146,60,0.15); }
+    .codigo-673 { border-left: 4px solid #c084fc; } .codigo-673 .codigo-block-header { background: rgba(192,132,252,0.15); }
+    .codigo-674 { border-left: 4px solid #2dd4bf; } .codigo-674 .codigo-block-header { background: rgba(45,212,191,0.15); }
+    .codigo-675 { border-left: 4px solid #f472b6; } .codigo-675 .codigo-block-header { background: rgba(244,114,182,0.15); }
+    .codigo-676 { border-left: 4px solid #38bdf8; } .codigo-676 .codigo-block-header { background: rgba(56,189,248,0.15); }
+    .codigo-677 { border-left: 4px solid #a3e635; } .codigo-677 .codigo-block-header { background: rgba(163,230,53,0.15); }
+    .codigo-686 { border-left: 4px solid #e879f9; } .codigo-686 .codigo-block-header { background: rgba(232,121,249,0.15); }
+    .codigo-689 { border-left: 4px solid #34d399; } .codigo-689 .codigo-block-header { background: rgba(52,211,153,0.15); }
+    .codigo-697 { border-left: 4px solid #fbbf24; } .codigo-697 .codigo-block-header { background: rgba(251,191,36,0.15); }
+    .codigo-699 { border-left: 4px solid #60a5fa; } .codigo-699 .codigo-block-header { background: rgba(96,165,250,0.15); }
+    .codigo-701 { border-left: 4px solid #818cf8; } .codigo-701 .codigo-block-header { background: rgba(129,140,248,0.15); }
+    .codigo-707 { border-left: 4px solid #5eead4; } .codigo-707 .codigo-block-header { background: rgba(94,234,212,0.15); }
+    .codigo-708 { border-left: 4px solid #f87171; } .codigo-708 .codigo-block-header { background: rgba(248,113,113,0.15); }
+    .codigo-714 { border-left: 4px solid #a78bfa; } .codigo-714 .codigo-block-header { background: rgba(167,139,250,0.15); }
+    .codigo-718 { border-left: 4px solid #2ecc71; } .codigo-718 .codigo-block-header { background: rgba(46,204,113,0.15); }
+    .codigo-729 { border-left: 4px solid #e74c3c; } .codigo-729 .codigo-block-header { background: rgba(231,76,60,0.15); }
+    .codigo-730 { border-left: 4px solid #9b59b6; } .codigo-730 .codigo-block-header { background: rgba(155,89,182,0.15); }
+    .codigo-732 { border-left: 4px solid #1abc9c; } .codigo-732 .codigo-block-header { background: rgba(26,188,156,0.15); }
+    .codigo-739 { border-left: 4px solid #e67e22; } .codigo-739 .codigo-block-header { background: rgba(230,126,34,0.15); }
+    .codigo-875 { border-left: 4px solid #3498db; } .codigo-875 .codigo-block-header { background: rgba(52,152,219,0.15); }
+    .codigo-999 { border-left: 4px solid #95a5a6; } .codigo-999 .codigo-block-header { background: rgba(149,165,166,0.15); }
+    .codigo-2527 { border-left: 4px solid #be185d; } .codigo-2527 .codigo-block-header { background: rgba(190,24,93,0.15); }
+    details.section-details {
+      margin-bottom: 1.25rem;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    details.section-details summary {
+      cursor: pointer;
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      font-size: 1rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      user-select: none;
+    }
+    details.section-details summary::-webkit-details-marker { display: none; }
+    details.section-details summary .section-chevron {
+      transition: transform 0.2s ease;
+      color: var(--text-muted);
+    }
+    details.section-details[open] summary .section-chevron { transform: rotate(90deg); }
+    details.section-details .section-content { padding: 0 1.5rem 1.5rem 1.5rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <details class="section-details">
+      <summary>
+        <i class="fas fa-chevron-right section-chevron"></i>
+        <i class="fas fa-database"></i> Análisis LK_INPUT_CODIGO_BANCARIO
+      </summary>
+      <div class="section-content">
+        <div class="card">
+          <p style="margin-bottom: 1.25rem; color: var(--text-muted); font-size: 0.9rem;">Cada bloque muestra un <strong>CODIGO</strong> y sus descripciones <strong>BANK_DESC</strong> en la tabla. Colores distintos por código.</p>
+        <div class="codigo-block codigo-1">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 1</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">BANCO DE CHILE</span>
+            <span class="bank-desc-tag">BANCO EDWARDS</span>
+            <span class="bank-desc-tag">CHILE</span>
+            <span class="bank-desc-tag">CHILE DEBITO</span>
+            <span class="bank-desc-tag">CITIBANK</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-9">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 9</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">BANCO INTERNACIONAL</span>
+            <span class="bank-desc-tag">INTERNACIONAL</span>
+            <span class="bank-desc-tag">MAESTRO INTERNACIONAL</span>
+            <span class="bank-desc-tag">MASTER INTERNACIONAL</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-12">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 12</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">BANCO DEL ESTADO DE CHILE</span>
+            <span class="bank-desc-tag">BANCO ESTADO</span>
+            <span class="bank-desc-tag">ESTADO DE CHILE</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-14">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 14</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">BBVA</span>
+            <span class="bank-desc-tag">SCOTIABANK</span>
+            <span class="bank-desc-tag">SCOTIABANK CHILE</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-16">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 16</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">BANCO DE CREDITO E INVERSIONES</span>
+            <span class="bank-desc-tag">BCI</span>
+            <span class="bank-desc-tag">MACH</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-28">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 28</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">BANCO BICE</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-31">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 31</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">BANCO HSBC</span>
+            <span class="bank-desc-tag">HSBC</span>
+            <span class="bank-desc-tag">HSBC BANK (CHILE)</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-37">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 37</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">BANCO SANTANDER CHILE</span>
+            <span class="bank-desc-tag">BANCO SANTANDER-CHILE</span>
+            <span class="bank-desc-tag">SANTANDER</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-39">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 39</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">BANCO ITAU - CORP BANCA</span>
+            <span class="bank-desc-tag">ITAU - CORP BANCA</span>
+            <span class="bank-desc-tag">ITAU CORPBANCA</span>
+            <span class="bank-desc-tag">ITAU UNIBANCO S.A.</span>
+            <span class="bank-desc-tag">ITAU/RAPPI</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-49">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 49</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">BANCO SECURITY</span>
+            <span class="bank-desc-tag">SECURITY</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-51">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 51</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">BANCO FALABELLA</span>
+            <span class="bank-desc-tag">CMR</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-53">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 53</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">BANCO RIPLEY</span>
+            <span class="bank-desc-tag">RIPLEY</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-55">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 55</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">BANCO CONSORCIO</span>
+            <span class="bank-desc-tag">BCO CONSORCIO NEXUS</span>
+            <span class="bank-desc-tag">CONSORCIO DEBITO</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-59">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 59</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">BANCO BTG PACTUAL CHILE</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-288">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 288</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">UNICARD S.A.</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-294">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 294</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">CENCOSUD SCOTIABANK</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-295">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 295</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">GLOBAL 66</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-504">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 504</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">SCOTIABANK AZUL (ex BANCO BILBAO VIZCAYA ARGENTARIA, CHILE (BBVA)</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-671">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 671</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">COOCRETAL</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-672">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 672</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">COOPERATIVA DE AHORRO Y CREDITO COOPEUCH</span>
+            <span class="bank-desc-tag">COOPEUCH</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-673">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 673</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">ORIENCOOP</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-674">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 674</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">CAPUAL</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-675">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 675</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">DETACOOP</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-676">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 676</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">AHORROCOOP</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-677">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 677</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">LAUTARO ROSAS</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-686">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 686</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">LIDER</span>
+            <span class="bank-desc-tag">LIDER BCI</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-689">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 689</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">ABC</span>
+            <span class="bank-desc-tag">ABC INVERSIONES LIMITADA</span>
+            <span class="bank-desc-tag">ABC MASTER FUTURO</span>
+            <span class="bank-desc-tag">ABCDIN</span>
+            <span class="bank-desc-tag">ABN AMRO BANK (CHILE)</span>
+            <span class="bank-desc-tag">CREDITOS, ORGANIZACION Y FINANZAS S.A.</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-697">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 697</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">INVERSIONES LP S.A.</span>
+            <span class="bank-desc-tag">LA POLAR</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-699">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 699</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">TRICARD S.A.</span>
+            <span class="bank-desc-tag">TRICOT</span>
+            <span class="bank-desc-tag">TRICOT 501</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-701">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 701</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">CORONA</span>
+            <span class="bank-desc-tag">SOCIEDAD DE CREDITOS COMERCIALES S.A.</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-707">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 707</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">SOLVENTA TARJETAS S.A.</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-708">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 708</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">INVERSIONES Y TARJETAS.A.</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-714">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 714</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">SOCIEDAD EMISORA DE TARJETAS C y D S.A.</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-718">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 718</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">FISO S.A.</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-729">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 729</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">SOCIEDAD EMISORA DE TARJETAS LOS HEROES</span>
+            <span class="bank-desc-tag">SOCIEDAD EMISORA DE TARJETAS LOS HEROES S.A.</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-730">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 730</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">TENPO</span>
+            <span class="bank-desc-tag">TENPO PREPAGO S.A.</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-732">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 732</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">LOS ANDES TARJETAS DE PREPAGO S.A.</span>
+            <span class="bank-desc-tag">LOS ANDES TARJETAS DE PREPAGO SA</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-739">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 739</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">U-PAYMENTS</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-875">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 875</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">MERCADO PAGO</span>
+            <span class="bank-desc-tag">MERCADO PAGO EMISORA S.A.</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-999">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 999</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">AMEX INTERNACIONAL</span>
+            <span class="bank-desc-tag">F. SOLCUION</span>
+            <span class="bank-desc-tag">JYSKE BANK (GIBRALTAR), LTD.</span>
+            <span class="bank-desc-tag">MAS (PARIS-JUMBO)</span>
+            <span class="bank-desc-tag">PARIS DEBITO</span>
+            <span class="bank-desc-tag">SINACOFI</span>
+            <span class="bank-desc-tag">TARJETA PRESTO</span>
+            <span class="bank-desc-tag">VISA INTERNACIONAL</span>
+            <span class="bank-desc-tag">WALMART</span>
+          </div>
+        </div>
+        <div class="codigo-block codigo-2527">
+          <div class="codigo-block-header"><i class="fas fa-hashtag"></i> CODIGO 2527</div>
+          <div class="codigo-block-body">
+            <span class="bank-desc-tag">MATIC KARD S.A.</span>
+            <span class="bank-desc-tag">SALCOBRAND</span>
+          </div>
+        </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="section-details">
+      <summary>
+        <i class="fas fa-chevron-right section-chevron"></i>
+        <i class="fas fa-exclamation-triangle"></i> Códigos CMF faltantes en la tabla <span class="badge" style="margin-left: 0.5rem;">11</span>
+      </summary>
+      <div class="section-content">
+        <div class="card">
+        <p style="margin-bottom: 1rem; color: var(--text-muted); font-size: 0.9rem;">Estos códigos aparecen en el listado MLC pero no en <code>LK_INPUT_CODIGO_BANCARIO</code>.</p>
+        <table>
+          <thead>
+            <tr>
+              <th><i class="fas fa-hashtag"></i> Código CMF</th>
+              <th><i class="fas fa-building"></i> Nombre (GSheet)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="codigo">41</td><td>JP MORGAN CHASE BANK, N. A.</td></tr>
+            <tr><td class="codigo">60</td><td>CHINA CONSTRUCTION BANK, AGENCIA EN CHILE</td></tr>
+            <tr><td class="codigo">61</td><td>BANK OF CHINA, AGENCIA EN CHILE</td></tr>
+            <tr><td class="codigo">62</td><td>TANNER BANCO DIGITAL</td></tr>
+            <tr><td class="codigo">738</td><td>GLOBAL CARD S.A.</td></tr>
+            <tr><td class="codigo">740</td><td>U-PAY PROCESSING TARJETAS PREPAGO S.A.</td></tr>
+            <tr><td class="codigo">741</td><td>COMPAÑÍA EMISORA DE MEDIOS DE PAGO DIGITALES S.A.</td></tr>
+            <tr><td class="codigo">743</td><td>PREX CHILE S.A.</td></tr>
+            <tr><td class="codigo">744</td><td>SUMUP CHILE BLUE S.A.</td></tr>
+            <tr><td class="codigo">746</td><td>FINTUAL PREPAGO S.A.</td></tr>
+            <tr><td class="codigo">747</td><td>METRO EMISORA DE MEDIOS DE PAGO S.A.</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 1rem;"><span class="badge"><i class="fas fa-info-circle"></i> 11 emisores sin registro en la tabla de códigos bancarios</span></p>
+        </div>
+      </div>
+    </details>
+  </div>
+</body>
+</html>
